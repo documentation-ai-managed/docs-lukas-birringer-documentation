@@ -1,0 +1,104 @@
+---
+title: Welcome to Lukas Birringer Documentation
+description: An overview of the Lukas Birringer Documentation platform, its purpose, and how it helps users organize and manage project documentation efficiently.
+---
+
+## Overview
+
+Lukas Birringer Documentation provides a centralized space for you to create, organize, and maintain all your project documentation. You build structured sites using MDX, with powerful components for interactive guides, API references, and changelogs. Customize layouts, embed code examples, and collaborate seamlessly without leaving your workflow.
+
+## Key Benefits
+
+You gain efficiency through intuitive navigation, real-time previews, and version history. Key advantages include:
+
+<Columns cols={3}>
+  <Card title="Structured Navigation" icon="menu" href="/docs/navigation">
+    Organize content hierarchically with sidebar menus and search.
+  </Card>
+  <Card title="Interactive Components" icon="components" href="/docs/components">
+    Use Steps, Tabs, and Cards to create engaging tutorials.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versions">
+    Track changes and publish updates with changelog entries.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+  Start building your first page in under 5 minutes.
+</Callout>
+
+## Getting Oriented
+
+Follow these steps to familiarize yourself with the interface:
+
+<Steps>
+  <Step title="Explore Sidebar" icon="sidebar">
+    Click the left sidebar to view pages, sections, and drafts. Use the search bar to find content quickly.
+  </Step>
+  <Step title="Edit Pages" icon="edit-3">
+    Select any page and click the edit icon. Preview changes live before publishing.
+  </Step>
+  <Step title="Add Components" icon="plus">
+    Insert components like `<Columns>` or `<Steps>` directly in MDX files.
+  </Step>
+</Steps>
+
+## Interface Navigation
+
+Switch between views based on your task:
+
+<Tabs>
+  <Tab title="Editor View" icon="edit">
+    Write MDX content with syntax highlighting and auto-complete for components.
+    
+    ```tsx
+    <Card title="Example" icon="star" href="/docs">
+      Your content here.
+    </Card>
+    ```
+  </Tab>
+  <Tab title="Preview View" icon="eye">
+    See rendered pages with interactive elements like tabs and expandable sections.
+  </Tab>
+  <Tab title="Settings" icon="settings">
+    Configure site-wide options, including the brand color `#3B82F6`.
+  </Tab>
+</Tabs>
+
+## Customizing with Code
+
+Embed multi-language examples effortlessly:
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Fetch documentation data
+  const docs = await fetch('https://api.example.com/docs');
+  console.log(docs);
+  ```
+  ```python
+  # Fetch documentation data
+  import requests
+  docs = requests.get('https://api.example.com/docs')
+  print(docs.json())
+  ```
+</CodeGroup>
+
+## Brand Guidelines
+
+Adhere to these guidelines for consistency.
+
+<Expandable title="Primary Color Usage" default-open="true">
+  Use the primary brand color `#3B82F6` for accents, buttons, and links. Avoid overuse to maintain readability.
+
+  | Element       | Color Value   | Usage Example          |
+  |---------------|---------------|------------------------|
+  | Primary Button| `#3B82F6`    | Call-to-action buttons |
+  | Links         | `#3B82F6`    | Navigation hyperlinks  |
+  | Highlights    | `#60A5FA`    | Hover states (lighter) |
+</Expandable>
+
+<Expandable title="Typography and Icons">
+  Pair with sans-serif fonts and Lucide icons like `book-open` or `zap`. Ensure accessibility with sufficient contrast ratios.
+</Expandable>
+
+This platform empowers you to deliver professional documentation that scales with your projects. Explore sections to dive deeper.

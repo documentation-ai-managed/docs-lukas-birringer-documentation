@@ -1,0 +1,150 @@
+---
+title: Frequently Asked Questions
+description: Common questions and answers about using the Lukas Birringer Documentation platform to resolve typical user queries.
+---
+
+## FAQ Overview
+
+You encounter common challenges when managing documentation on the Lukas Birringer Documentation platform. This page answers frequent questions about access, permissions, security, and exporting content. Use the expandable sections below to find solutions quickly.
+
+<Columns cols={2}>
+  <Card title="Quick Troubleshooting" icon="zap" href="#troubleshooting">
+    Resolve access issues in minutes.
+  </Card>
+  <Card title="Permissions Guide" icon="shield" href="#permissions">
+    Manage team access effectively.
+  </Card>
+  <Card title="Security Best Practices" icon="lock" href="#security">
+    Protect your documentation.
+  </Card>
+  <Card title="Export Options" icon="download" href="#export">
+    Download your content easily.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+  <Expandable title="How do I troubleshoot access issues?" default-open="true">
+
+## Troubleshooting Access Issues
+
+If you cannot log in or view pages, follow these steps to resolve common problems.
+
+<Steps>
+  <Step title="Check Your Credentials" icon="user">
+    Verify your email and password. Reset if needed via the login page.
+  </Step>
+  <Step title="Clear Browser Cache" icon="trash-2">
+    Clear cookies and cache, then reload the page.
+  </Step>
+  <Step title="Verify Network" icon="globe">
+    Ensure no VPN or firewall blocks `docs.lukasbirringer.com`.
+  </Step>
+  <Step title="Contact Support" icon="mail">
+    Submit a ticket with error screenshots.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Enable two-factor authentication (2FA) to prevent future lockouts.
+</Callout>
+
+  </Expandable>
+
+  <Expandable title="How do I manage permissions?">
+
+## Managing Permissions
+
+Control who accesses your documentation spaces with role-based permissions.
+
+| Role          | View Pages | Edit Content | Manage Users | Delete Spaces |
+|---------------|------------|--------------|--------------|---------------|
+| Viewer        | ✅        | ❌          | ❌          | ❌           |
+| Editor        | ✅        | ✅          | ❌          | ❌           |
+| Admin         | ✅        | ✅          | ✅          | ✅           |
+| Owner         | ✅        | ✅          | ✅          | ✅           |
+
+To assign roles:
+
+1. Navigate to Space Settings > Members.
+2. Select a user and choose their role from the dropdown.
+3. Save changes.
+
+<Callout kind="alert">
+  Owners cannot transfer ownership. Promote an admin first if leaving.
+</Callout>
+
+  </Expandable>
+
+  <Expandable title="What about data security and privacy?">
+
+## Data Security and Privacy
+
+The platform encrypts data at rest and in transit using AES-256. You control access via permissions.
+
+Key practices:
+
+- Use strong passwords and enable 2FA.
+- Review audit logs in Space Settings > Activity.
+- Export data regularly for backups.
+
+<Callout kind="info">
+  Your content never leaves your region unless you configure custom exports.
+</Callout>
+
+We comply with GDPR and CCPA. Contact `privacy@lukasbirringer.com` for data requests.
+
+  </Expandable>
+
+  <Expandable title="How do I export documentation?">
+
+## Exporting Documentation
+
+Export your spaces in multiple formats for backups or migration.
+
+<Tabs>
+  <Tab title="Markdown" icon="file-text">
+    Ideal for GitHub or static sites.
+
+    <CodeGroup tabs="CLI,API">
+      ```bash
+      docs export --space my-space --format md --output ./exports
+      ```
+      ```javascript
+      const response = await fetch('https://api.lukasbirringer.com/v1/export', {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+        body: JSON.stringify({
+          spaceId: 'space-123',
+          format: 'markdown'
+        })
+      });
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="PDF" icon="file">
+    Generate printable versions.
+
+    ```bash
+    docs export --space my-space --format pdf --theme dark
+    ```
+  </Tab>
+  <Tab title="HTML" icon="globe">
+    For web hosting.
+
+    <Steps>
+      <Step title="Select Space">
+        Go to Space Settings > Export.
+      </Step>
+      <Step title="Choose HTML">
+        Select options and download ZIP.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+  </Expandable>
+</ExpandableGroup>
+
+## Additional Resources
+
+Review space activity logs regularly. For advanced queries, check the full [Admin Guide](/docs/admin) or contact support.

@@ -1,0 +1,124 @@
+---
+title: Core Features
+description: Explore the essential features of the platform that enable seamless documentation management for individuals and teams.
+---
+
+## Overview
+
+Lukas Birringer Documentation provides powerful tools to manage your project docs efficiently. You organize content into folders, track changes with version history, collaborate in real-time, and search or export with ease. These core features scale from solo projects to team workflows.
+
+<Columns cols={2}>
+  <Card title="Organize with Folders" icon="folder" href="#">
+    Create nested folders to structure your documentation hierarchically.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#">
+    Track every change with full history and rollback capabilities.
+  </Card>
+  <Card title="Collaborate Seamlessly" icon="users" href="#">
+    Invite team members and edit docs together in real time.
+  </Card>
+  <Card title="Search & Export" icon="search" href="#">
+    Find content instantly and export to multiple formats.
+  </Card>
+</Columns>
+
+## Document Organization and Folders
+
+You structure your documentation using intuitive folders and subfolders. Create a new folder from the sidebar, drag and drop pages to reorganize, and use tags for quick filtering.
+
+<Steps>
+  <Step title="Create a Folder" icon="plus">
+    Click the `+` button in the sidebar.
+
+    Select `New Folder` and name it, such as `API Reference`.
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Right-click the folder and choose `New Page`.
+
+    Or drag existing pages into the folder.
+  </Step>
+  <Step title="Nest Folders" icon="folder-plus">
+    Repeat to create subfolders like `API Reference/Endpoints`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use descriptive names and emojis in folder titles for better navigation, like 📚 Guides.
+</Callout>
+
+## Version Control and History
+
+Every edit saves automatically with version history. You view diffs, restore previous versions, or compare changes side-by-side.
+
+```mermaid
+graph TD
+    A[Draft] --> B[Publish]
+    B --> C[Edit 1]
+    C --> D[Edit 2]
+    D --> E[Restore to Edit 1]
+```
+
+<Expandable title="Advanced Version Features" default-open="false">
+  Access full history via the page menu (`...` > `View History`). Branch pages for experiments without affecting the main version.
+</Expandable>
+
+## Collaboration Tools
+
+Invite teammates with role-based permissions: Viewer, Editor, or Admin. Enable real-time cursors and comments for smooth teamwork.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Go to `Settings` > `Members`.
+
+    Enter email addresses and assign roles.
+
+    ```javascript
+    // Example: Send invite via API
+    await fetch('/api/workspaces/invite', {
+      method: 'POST',
+      body: JSON.stringify({
+        emails: ['team@company.com'],
+        role: 'editor'
+      })
+    });
+    ```
+  </Tab>
+  <Tab title="Real-Time Edits" icon="edit-3">
+    Multiple users see live changes and cursors.
+
+    Use `@mentions` in comments: `@john Review this section`.
+  </Tab>
+</Tabs>
+
+## Search and Export
+
+Search across all docs with full-text indexing. Export pages or workspaces to PDF, Markdown, or HTML.
+
+<CodeGroup tabs="Markdown,PDF,HTML">
+  ```markdown
+  # My Exported Doc
+  Content from your workspace.
+  ```
+  ```json
+  {
+    "format": "pdf",
+    "pages": ["guide.mdx", "api.mdx"]
+  }
+  ```
+  ```html
+  <!DOCTYPE html>
+  <html>
+    <body>Your doc content here.</body>
+  </html>
+  ```
+</CodeGroup>
+
+| Feature       | Search Scope     | Export Formats      |
+|---------------|------------------|---------------------|
+| Quick Search  | Current Folder   | PDF, Markdown       |
+| Global Search | Entire Workspace | PDF, Markdown, HTML |
+| Advanced      | Tags & Metadata  | API (JSON)          |
+
+<Callout kind="success">
+  Exports preserve images, code blocks, and formatting for professional sharing.
+</Callout>

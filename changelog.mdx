@@ -1,0 +1,142 @@
+---
+title: Changelog
+description: Track the evolution of the Lukas Birringer Documentation platform with release notes for recent updates and improvements.
+---
+
+## Recent Releases
+
+Stay informed about new features, improvements, and fixes in Lukas Birringer Documentation. You receive automatic updates when available. Review the details below to understand changes and migration steps.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added advanced full-text search with fuzzy matching and filters.
+- Introduced real-time collaboration for shared documentation spaces.
+- New API endpoints for programmatic document management.
+
+## Improvements
+
+- Enhanced performance of page rendering by `>30%`.
+- Updated UI components with better accessibility support.
+
+## Bug Fixes
+
+- Fixed search indexing issues on large document sets.
+- Resolved markdown parsing errors for nested lists.
+
+```javascript
+// New search API example
+const results = await searchDocuments({
+  query: "authentication",
+  filters: { tags: ["api", "security"] }
+});
+```
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Collaboration invites via email and workspace sharing.
+- Customizable themes with brand color support (default: `#3B82F6`).
+
+## Improvements
+
+- Faster sidebar navigation with keyboard shortcuts.
+
+## Bug Fixes
+
+- Corrected export failures for documents with images.
+- Fixed responsive layout issues on mobile devices.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core documentation editor with MDX support.
+- Version control and history tracking.
+- Basic API for integrations.
+
+## Breaking Changes
+
+- Initial schema requires workspace migration.
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to ensure smooth updates.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+    Export all workspaces before proceeding.
+  </Step>
+  <Step title="Update Client" icon="download">
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install @lukasbirringer/docs@latest
+      ```
+      ```bash
+      yarn add @lukasbirringer/docs@latest
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    Execute the migration script:
+    
+    ```bash
+    npx docs-migrate
+    ```
+  </Step>
+  <Step title="Restart Server" icon="refresh-cw">
+    Restart your documentation server.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Check the `CHANGELOG.json` file in your project root for detailed commit hashes and PR links.
+</Callout>
+
+## Upcoming Roadmap
+
+Explore planned enhancements.
+
+<Columns cols={3}>
+  <Card title="AI Assistance" icon="bot" href="#">
+    Automated summaries and content suggestions.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    Usage insights and popular pages tracking.
+  </Card>
+  <Card title="Plugin System" icon="puzzle" href="#">
+    Extend functionality with community plugins.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Roadmap Timeline" default-open="false">
+
+```mermaid
+graph TD
+    A[Now: v1.2.0] --> B[Q1 2025: AI Features]
+    B --> C[Q2 2025: Analytics]
+    C --> D[Q3 2025: Plugins]
+```
+
+</Expandable>
+
+## Platform Comparisons
+
+See how updates align with your needs.
+
+<Tabs>
+  <Tab title="Solo Users" icon="user">
+    Focus on search and themes in v1.2.0 and v1.1.0.
+  </Tab>
+  <Tab title="Teams" icon="users">
+    Collaboration features shine in recent releases.
+  </Tab>
+</Tabs>

@@ -1,0 +1,121 @@
+---
+title: Quickstart Guide
+description: Step-by-step instructions to set up your first documentation space and start organizing your projects within minutes.
+---
+
+## Overview
+
+Get your Lukas Birringer Documentation space running quickly. Follow these steps to create an account, set up your first space, upload content, and navigate the editor. You will organize project docs in under five minutes.
+
+<Callout kind="tip">
+  Bookmark your dashboard after login for quick access.
+</Callout>
+
+## Create Account and Log In
+
+Start by signing up or logging in. Use your email or GitHub account for seamless access.
+
+<Tabs>
+  <Tab title="Email Signup" icon="mail">
+    Visit `https://lukasbirringer.com/docs/signup` and enter your email.
+    
+    1. Provide your name and password.
+    2. Verify via email link.
+    
+    <Image
+      src="https://example.com/signup-screenshot.png"
+      alt="Email signup form showing name, email, and password fields"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Click "Sign up with GitHub" on the login page.
+    
+    Authorize the app to access your repositories.
+  </Tab>
+</Tabs>
+
+## Set Up Your First Space
+
+<Steps>
+  <Step title="Create Space" icon="plus">
+    From the dashboard, click **New Space**.
+    
+    Enter a name like `My Project Docs` and select a color (`#3B82F6` for brand blue).
+  </Step>
+  <Step title="Configure Basics" icon="settings">
+    Add a description: "Organize all project notes here."
+    
+    Set visibility to public or private.
+  </Step>
+  <Step title="Save and Publish" icon="check-circle">
+    Click **Create**. Your space appears in the sidebar.
+  </Step>
+</Steps>
+
+## Upload Initial Content
+
+Add your first pages via the web editor or API. Start with Markdown files.
+
+<CodeGroup tabs="Markdown API,CLI">
+  ```bash
+  # Create first page via CLI
+  lb-docs create-page "quickstart.mdx" --space "My Project Docs"
+  
+  # Edit locally
+  echo "## Hello World" > quickstart.mdx
+  lb-docs upload quickstart.mdx
+  ```
+  ```javascript
+  // API upload example
+  const formData = new FormData();
+  formData.append('file', fileBlob, 'page.mdx');
+  formData.append('spaceId', 'your-space-id');
+  
+  await fetch('https://api.lukasbirringer.com/docs/upload', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${YOUR_API_TOKEN}` },
+    body: formData
+  });
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Generate `YOUR_API_TOKEN` from space settings > API Keys.
+</Callout>
+
+## Basic Navigation and Editing
+
+Master the interface quickly.
+
+| Action | Keyboard Shortcut | Description |
+|--------|-------------------|-------------|
+| New Page | `Ctrl`+`N` | Creates blank MDX page |
+| Edit Mode | `Ctrl`+`E` | Toggle live preview |
+| Preview | `Ctrl`+`P` | Full-screen preview |
+| Publish | `Ctrl`+`S` | Save and deploy changes |
+
+<Columns cols={3}>
+  <Card title="Sidebar Navigation" icon="menu" href="#">
+    Browse spaces and pages hierarchically.
+  </Card>
+  <Card title="Live Editor" icon="edit-3" href="#">
+    Write MDX with syntax highlighting and preview.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#">
+    Revert changes or compare versions.
+  </Card>
+</Columns>
+
+## Next Steps
+
+<Expandable title="Troubleshooting Common Issues" default-open="false">
+
+- **Login fails?** Clear browser cache or use incognito mode.
+- **Upload errors?** Check file size (`<10MB`) and format (MDX/Markdown).
+- **Slow preview?** Ensure stable connection.
+
+</Expandable>
+
+Explore advanced features like custom themes and integrations once set up. Your documentation space is ready!

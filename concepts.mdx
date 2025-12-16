@@ -1,0 +1,143 @@
+---
+title: Key Concepts
+description: Understand the foundational concepts behind the documentation space, including structure, workflows, and best practices.
+---
+
+## Overview
+
+You manage your project documentation effectively using this space. It provides a structured hierarchy, streamlined workflows, and flexible customization. Master these concepts to organize content, collaborate efficiently, and integrate with your tools.
+
+## Documentation Hierarchy
+
+Documentation follows a clear tree structure. Start with top-level pages like `concepts.mdx` and nest subpages for details.
+
+<Columns cols={2}>
+  <Card title="Top-Level Pages" icon="file-text">
+    Core concepts and guides.
+  </Card>
+  <Card title="Nested Subpages" icon="folder">
+    Detailed references and APIs.
+  </Card>
+</Columns>
+
+Use this hierarchy:
+
+| Level | Example | Purpose |
+|-------|---------|---------|
+| Root | `concepts.mdx` | Foundational overviews |
+| H2 Sections | `## Workflow` | Main topics |
+| H3 Subsections | `### Reviews` | Detailed steps |
+| Pages | `api-reference.mdx` | Specific references |
+
+## Update and Review Workflow
+
+Follow this sequential process to maintain high-quality documentation.
+
+<Steps>
+  <Step title="Draft Changes" icon="edit-3">
+    Create or update MDX files in your repo.
+  </Step>
+  <Step title="Request Review" icon="users">
+    Open a pull request with clear descriptions.
+  </Step>
+  <Step title="Review and Merge" icon="check-circle">
+    Address feedback, then merge to main.
+  </Step>
+  <Step title="Deploy Preview" icon="eye">
+    View live preview on the documentation site.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Always use semantic versioning in changelog updates for better tracking.
+</Callout>
+
+## Customization Options
+
+Tailor the documentation to your brand and needs. Choose from themes, components, and layouts.
+
+<Tabs>
+  <Tab title="Themes" icon="palette">
+    Customize colors and typography.
+
+    <CodeGroup tabs="Configuration,MDX">
+    ```javascript
+    // theme.config.js
+    export default {
+      colors: {
+        primary: '#3B82F6' // Brand blue
+      }
+    }
+    ```
+    ```mdx
+    ---
+    title: Custom Page
+    description: Your description
+    ---
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Components" icon="code">
+    Add custom JSX components.
+
+    ```jsx
+    <CustomCard title="Your Feature" icon="star">
+      Enhanced content.
+    </CustomCard>
+    ```
+  </Tab>
+  <Tab title="Layouts" icon="layout">
+    Modify sidebars and navigation.
+
+    ```javascript
+    // sidebar.js
+    export default [
+      { title: 'Concepts', href: '/concepts' },
+      { title: 'API', href: '/api' }
+    ];
+    ```
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Customizations" default-open="false">
+  Integrate Tailwind CSS for responsive designs. Override defaults in `tailwind.config.js`:
+
+  ```javascript
+  module.exports = {
+    theme: {
+      extend: {
+        colors: {
+          brand: '#3B82F6'
+        }
+      }
+    }
+  };
+  ```
+</Expandable>
+
+## Integration with Project Tools
+
+Connect your documentation to GitHub, Vercel, and other services for seamless workflows.
+
+<Columns cols={3}>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Host repo and manage PRs.
+  </Card>
+  <Card title="Vercel" icon="zap" href="https://vercel.com" target="_blank">
+    Auto-deploy previews.
+  </Card>
+  <Card title="Slack" icon="message-circle" href="#" cta="Configure Webhook">
+    Notify team on updates.
+  </Card>
+</Columns>
+
+Set up a webhook for notifications:
+
+```bash
+# Example webhook setup
+curl -X POST https://your-webhook-url.com/webhook \
+  -H "Content-Type: application/json" \
+  -d '{"event": "pr_opened"}'
+```
+
+These concepts empower you to build scalable, collaborative documentation. Apply them to streamline your projects.
